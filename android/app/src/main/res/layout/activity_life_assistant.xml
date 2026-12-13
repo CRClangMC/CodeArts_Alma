@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/alma_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_lg">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_md"
+            android:text="@string/life_title"
+            android:textColor="@color/alma_text"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/cityInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/life_city_hint"
+            android:minHeight="@dimen/min_touch"
+            android:padding="@dimen/space_md"
+            android:textColor="@color/alma_text"
+            android:textColorHint="@color/alma_text_secondary"
+            android:textSize="@dimen/text_body"
+            android:background="@drawable/bg_card"
+            android:layout_marginBottom="@dimen/space_md" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="@dimen/space_lg">
+
+            <Button
+                android:id="@+id/weatherButton"
+                android:layout_width="0dp"
+                android:layout_height="76dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/space_sm"
+                android:text="@string/life_weather"
+                android:textSize="@dimen/text_button" />
+
+            <Button
+                android:id="@+id/timeButton"
+                android:layout_width="0dp"
+                android:layout_height="76dp"
+                android:layout_weight="1"
+                android:text="@string/life_time"
+                android:textSize="@dimen/text_button" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/resultText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="@dimen/space_lg"
+            android:textColor="@color/alma_text"
+            android:textSize="@dimen/text_body" />
+    </LinearLayout>
+</ScrollView>

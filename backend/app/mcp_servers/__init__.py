@@ -1,0 +1,1 @@
+"""MCP 工具服务：stdio + 逐行 JSON-RPC，仅 tools/list 与 tools/call。"""

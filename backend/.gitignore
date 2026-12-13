@@ -1,0 +1,25 @@
+# === P0 规则 1：密钥与配置分离，.env 绝不入库 ===
+.env
+*.env
+!.env.example
+
+# === 临时文件与备份 ===
+.temp/
+*.zip.bak
+*.bak
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === 编辑器 / 系统 ===
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,37 @@
+# === P0 规则 1：密钥与配置分离，.env 绝不入库 ===
+.env
+*.env
+!.env.example
+
+# === 临时文件与备份（P0 规则 4）===
+.temp/
+*.zip.bak
+*.bak
+
+# === 构建产物（spec 5.2：打包产物入库）===
+dist/
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === 编辑器 / 系统 ===
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# === Android 本地私有配置 ===
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+*.apk
+*.keystore

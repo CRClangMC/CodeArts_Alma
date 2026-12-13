@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 高对比度主色：深蓝底 + 白字（对比度 >= 4.5:1） -->
+    <color name="alma_primary">#0B4FBF</color>
+    <color name="alma_on_primary">#FFFFFF</color>
+    <color name="alma_background">#FFFFFF</color>
+    <color name="alma_surface">#FFF8E1</color>
+    <color name="alma_text">#111111</color>
+    <color name="alma_text_secondary">#333333</color>
+    <color name="alma_accent">#B03A0B</color>
+    <color name="alma_success">#1B5E20</color>
+    <color name="alma_card">#FFFFFF</color>
+    <color name="alma_bubble_user">#0B4FBF</color>
+    <color name="alma_bubble_user_text">#FFFFFF</color>
+    <color name="alma_bubble_bot">#FFF3E0</color>
+    <color name="alma_bubble_bot_text">#111111</color>
+    <color name="alma_divider">#CCCCCC</color>
+</resources>

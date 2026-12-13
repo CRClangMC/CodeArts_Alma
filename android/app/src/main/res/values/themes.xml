@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Alma" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/alma_primary</item>
+        <item name="colorPrimaryVariant">@color/alma_primary</item>
+        <item name="colorOnPrimary">@color/alma_on_primary</item>
+        <item name="colorSecondary">@color/alma_accent</item>
+        <item name="android:statusBarColor">@color/alma_primary</item>
+        <item name="android:windowBackground">@color/alma_background</item>
+        <item name="android:textColorPrimary">@color/alma_text</item>
+        <item name="android:textColorSecondary">@color/alma_text_secondary</item>
+    </style>
+</resources>

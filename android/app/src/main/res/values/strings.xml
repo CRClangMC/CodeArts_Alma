@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">拾忆·守常</string>
+    <string name="home_greeting">您好呀，我是知叙，想您了就聊聊天吧</string>
+    <string name="home_voice_button">一键和知叙说话</string>
+    <string name="home_reminder">关怀提醒</string>
+    <string name="home_life">查天气 · 看时间</string>
+    <string name="home_settings">设置</string>
+
+    <string name="chat_title">和知叙聊天</string>
+    <string name="chat_input_hint">在这里打字，或按住下方按钮说话</string>
+    <string name="chat_voice">按住说话</string>
+    <string name="chat_send">发送</string>
+
+    <string name="reminder_title">知叙的关怀</string>
+    <string name="reminder_empty">暂时没有新的提醒，我一直在您身边</string>
+
+    <string name="life_title">生活小助手</string>
+    <string name="life_city_hint">您想查哪个城市</string>
+    <string name="life_weather">查天气</string>
+    <string name="life_time">看时间</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_name_hint">知叙该怎么称呼您</string>
+    <string name="settings_save">保存</string>
+
+    <string name="login_title">登录</string>
+    <string name="permission_mic_tip">需要允许麦克风才能语音聊天，也可以点这里打字</string>
+    <string name="error_generic">系统开了个小差，请稍后再试</string>
+</resources>
