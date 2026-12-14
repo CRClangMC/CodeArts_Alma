@@ -1696,3 +1696,27 @@
   - 本地交付 APK 未删除：`runtime/release/app-debug.apk`（420,518,751 B，MD5 `710e05673fb697ffacc1ac6c7d443f24`）、`runtime/release/app-family-debug.apk`（20,730,257 B，MD5 `f7319ead8bead350583787770fd0aa7d`），可由用户打包上传至 GitHub Releases。
   - 回填本台账后同步 `runtime/process.md` 与发布仓库并追加提交推送；随后清理 `.temp/publish_repo`。
 - 状态：`[x] 已完成（APK 改由 GitHub Releases 发布；runtime 已推送 GitHub）`
+
+### 34 按标准开源格式重写 README（只改 md，[AI] 2026-12-15｜进行中）
+
+- 需求：用户要求只改 md——删除「安全与合规（P0）」章节、删除关键词「（交付包）」、删除开头注释块（交付包/留痕/部署说明两行），并在 README 开头详细介绍项目定位与功能，整体改为标准开源 README 格式。
+- 执行计划：
+  1. 备份 `README.md`、`runtime/README.md`、`process.md`、`runtime/process.md` → `temp/20261215_005747_pre_readme_rewrite.zip.bak`。
+  2. 重写根 `README.md`：开头补充项目简介（背景、面向人群、组成、工作方式）、核心功能（老人端 / 家长端 / 后端）、技术栈、架构说明；删除「安全与合规（P0）」章节、删除两行交付包注释与所有「交付包」字样；保留截图、目录结构、快速开始、配置、接口、摘要链路、测试、MCP、Android 打包、GitHub Releases、文档索引；同一内容同步 `runtime/README.md`（图片路径去除 `runtime/` 前缀）。
+  3. 校验两份 README：无「交付包」、无「安全与合规（P0）」、无原注释块，13 张截图路径均存在。
+  4. 回填本台账并同步 `runtime/process.md`；不修改代码/配置，不推送远程（除非用户另行要求）。
+- 执行结果（[AI] 2026-12-15）：
+  - 根 `README.md` 按标准开源 README 结构重写：标题与一句话定位 → 项目简介（为什么做、适合谁、系统组成）→ 核心功能（老人端 / 家长端 / 后端与 AI 能力）→ 技术栈 → 系统架构图 → 界面截图（13 张）→ 目录结构 → 快速开始（环境要求、后端运行、Android 构建）→ 配置说明 → API 接口与摘要同步链路 → 测试 → MCP 工具 → APK 发布（GitHub Releases）→ 文档索引。
+  - 已删除：开头两行注释块（交付包推送/留痕与部署说明）、关键词「交付包」（目录结构标题等全部清除）、「安全与合规（P0）」章节。
+  - 已同步 `runtime/README.md`（图片路径统一为 `docs/screenshots/`，内容与根 README 仅此前缀差异）；校验两份 README 均无「交付包」「安全与合规（P0）」「开发全景留痕见」「推送到 GitHub 仓库根」，13 张截图引用文件全部存在。
+  - 未修改任何代码/配置文件；未推送远程。
+- 状态：`[x] 已完成（README 开源格式重写）`
+
+### 35 推送 README 重写结果到 GitHub（[AI] 2026-12-15｜进行中）
+
+- 需求：用户要求推送 §34 的 README 重写（只改 md）到 GitHub。
+- 执行计划：
+  1. 在 `.temp/` 克隆远端 `https://github.com/CRClangMC/CodeArts_Alma.git`（`main`），仅同步 `runtime/README.md`、`runtime/process.md` 到仓库根。
+  2. 提交并推送，校验远端 `main` 提交与仓库文件（无 `.apk`/`.env`、13 张截图仍在）。
+  3. 回填本台账，同步 `runtime/process.md`，清理 `.temp/publish_repo`。
+- 状态：`[ ] 进行中`
