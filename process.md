@@ -1677,3 +1677,22 @@
 - 发布仓库：`.temp/publish_repo` 同步 README、process.md 与 13 张截图并提交 `8fdd29d docs: add UI screenshots to README`（父 `b0f78c2`），随后补充 `973e2c4`（回填台账）与 `893c113`（修正仓库 README 图片路径，13 张图片引用均指向 `docs/screenshots/` 且校验存在）；本地 HEAD `893c113`。
 - GitHub 推送尝试：`timeout 90 git -C .temp/publish_repo push origin main` 失败（`send-pack: unexpected disconnect while reading sideband packet`，退出码 124），随后只读检查 `git ls-remote` 显示远端 `main` 仍为 `13950ef`。按 P0 规则 6 停止重试；保留 `.temp/publish_repo`（含 LFS 对象与两个提交），用户可在网络稳定时手动执行 `git -C .temp/publish_repo push origin main`。
 - 状态：`[x] 已完成（README 配图；GitHub push 待网络恢复后重试）`
+
+### 33 APK 改为 GitHub Release 发布，不随仓库提交（[AI] 2026-12-15｜进行中）
+
+- 需求：用户要求「构建版 APK 不传了，我打包成 Release」——APK 二进制不再进入 GitHub 仓库（含 LFS），改由用户在 GitHub Releases 手动上传；仓库只保留源码、文档与截图。
+- 执行计划：
+  1. 备份 `README.md`、`runtime/README.md`、`process.md`、`runtime/process.md`、`.gitignore`、`runtime/.gitignore`、`.gitattributes`、`runtime/.gitattributes` → `temp/20261215_005018_pre_release_apk.zip.bak`。
+  2. 恢复 `.gitignore` / `runtime/.gitignore` 忽略 `*.apk`；删除 `.gitattributes` / `runtime/.gitattributes` 中 `*.apk filter=lfs` 配置（及文件）。
+  3. 更新根 `README.md` 与 `runtime/README.md`：删除 APK LFS 入库表格与 `git lfs` 提示，改为「构建产物在 GitHub Releases 下载；本地 `release/` 保留待上传 APK」并保留本地 APK 大小/MD5 信息。
+  4. 重建 `.temp/publish_repo`：丢弃含 LFS 对象的本地历史，从远端 `13950ef` 重新克隆（小体积），复制 `runtime/` 内容但排除 `release/`（APK）与忽略项，单一提交；不启用 LFS。
+  5. 尝试 `git push origin main`；若网络仍失败则按 P0 规则 6 停止并告知用户（仓库与 Release 上传方式）。
+  6. 回填本台账，同步 `runtime/process.md` 与发布仓库副本，清理 `.temp/` 临时内容。
+- 本地交付 APK 保留：`runtime/release/app-debug.apk`（420,518,751 B，MD5 `710e05673fb697ffacc1ac6c7d443f24`）、`runtime/release/app-family-debug.apk`（20,730,257 B，MD5 `f7319ead8bead350583787770fd0aa7d`）。
+- 执行结果（[AI] 2026-12-15）：
+  - 忽略与属性：`.gitignore` 与 `runtime/.gitignore` 新增 `*.apk` 忽略（并保留 `*.keystore`）；删除 `.gitattributes` 与 `runtime/.gitattributes`（移除 Git LFS 规则）。
+  - README：根 `README.md` 与 `runtime/README.md` 更新交付包说明与「已构建 APK（GitHub Releases）」章节（APK 二进制不入库、给出 Releases 地址、保留本地待上传 APK 的路径/大小/MD5）；全文件已无 Git LFS 引用；13 张截图引用校验仍全部存在。
+  - 发布仓库：删除含 LFS 历史对象的旧 `.temp/publish_repo`，重新克隆远端 `main`（`13950ef`，约 456K）；复制 `runtime/` 内容 212 个文件（排除 `release/*.apk`、构建/缓存目录、`.env`，不含 `.gitattributes`）；`git add -A` 校验无 `.apk`、无 `.env` 入库；提交 `7b874a5 release: publish R11 runtime (summary sync fix, docs, UI screenshots)` 并推送成功：`13950ef..7b874a5 main -> main`。
+  - 本地交付 APK 未删除：`runtime/release/app-debug.apk`（420,518,751 B，MD5 `710e05673fb697ffacc1ac6c7d443f24`）、`runtime/release/app-family-debug.apk`（20,730,257 B，MD5 `f7319ead8bead350583787770fd0aa7d`），可由用户打包上传至 GitHub Releases。
+  - 回填本台账后同步 `runtime/process.md` 与发布仓库并追加提交推送；随后清理 `.temp/publish_repo`。
+- 状态：`[x] 已完成（APK 改由 GitHub Releases 发布；runtime 已推送 GitHub）`
