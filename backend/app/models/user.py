@@ -29,6 +29,9 @@ class User(Base):
         String(64), unique=True, nullable=False, index=True
     )
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="elder", server_default="elder"
+    )
     real_name_enc: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     phone_enc: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     created_at: Mapped[datetime] = mapped_column(

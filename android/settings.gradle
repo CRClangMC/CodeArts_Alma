@@ -11,6 +11,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // 离线语音 API（sherpa-onnx-jvm）由 JitPack 提供
+        maven { url 'https://jitpack.io' }
     }
 }
 

@@ -84,3 +84,9 @@ class WeatherUnavailableError(AppError):
 
     def __init__(self) -> None:
         super().__init__("WEATHER_UNAVAILABLE", "这会儿查不到天气，过会儿再帮您看", 503)
+
+class DeepSeekUnavailableError(AppError):
+    """推理引擎不可用（未配置 Key / 超时 / 断网 / 上游错误）。"""
+
+    def __init__(self) -> None:
+        super().__init__("AI_UNAVAILABLE", "知叙有点走神，稍等我们再聊", 503)

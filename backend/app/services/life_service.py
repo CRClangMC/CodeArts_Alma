@@ -1,7 +1,7 @@
 """生活助手服务：经 mcp_client 调天气 / 时间工具，转口语化播报（spec 5.4）。"""
 
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from app.core.exceptions import LocationRequiredError, WeatherUnavailableError
@@ -11,6 +11,7 @@ from app.services import mcp_client
 logger = logging.getLogger(__name__)
 
 _WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"]
+_BEIJING_TZ = timezone(timedelta(hours=8))
 
 
 def _weather_speech(raw: WeatherRaw) -> str:
@@ -49,7 +50,7 @@ def query_time() -> TimeReply:
     """查询当前时间；时间服务异常时以本地可信时间兜底（spec 5.4.3-3）。"""
     result = mcp_client.call_tool("time", "get_current_time", {})
     if result.get("error"):
-        now = datetime.now()
+        now = datetime.now(_BEIJING_TZ)
         weekday = f"星期{_WEEKDAYS[now.weekday()]}"
         return TimeReply(
             speech_text=f"现在是{now.strftime('%Y年%m月%d日 %H点%M分')}，{weekday}。",
@@ -59,10 +60,17 @@ def query_time() -> TimeReply:
         )
     weekday = result.get("weekday")
     date_text = result.get("date_text")
-    speech = f"现在是{date_text or ''} {weekday or ''}。".strip()
+    clock = ""
+    iso = result.get("iso_datetime")
+    if iso:
+        try:
+            clock = datetime.fromisoformat(iso).strftime("%H点%M分")
+        except ValueError:
+            clock = ""
+    speech = f"现在是{date_text or ''} {clock}，{weekday or ''}。".strip()
     return TimeReply(
         speech_text=speech,
-        iso_datetime=result.get("iso_datetime"),
+        iso_datetime=iso,
         weekday=weekday,
         date_text=date_text,
     )

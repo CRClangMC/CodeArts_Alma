@@ -14,7 +14,7 @@ from app.core.config import get_settings
 from app.core.exceptions import AppError
 from app.core.logging import configure_logging
 from app.core.metrics import MetricsMiddleware, snapshot
-from app.routes import auth, chat, life, memory, shouchang
+from app.routes import auth, chat, events, family, life, memory, shouchang, ws
 
 configure_logging()
 logger = logging.getLogger(__name__)
@@ -60,6 +60,9 @@ app.include_router(chat.router, prefix=_prefix)
 app.include_router(memory.router, prefix=_prefix)
 app.include_router(life.router, prefix=_prefix)
 app.include_router(shouchang.router, prefix=_prefix)
+app.include_router(events.router, prefix=_prefix)
+app.include_router(family.router, prefix=_prefix)
+app.include_router(ws.router, prefix=_prefix)
 
 _scheduler: BackgroundScheduler | None = None
 

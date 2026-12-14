@@ -27,4 +27,32 @@
     <string name="login_title">登录</string>
     <string name="permission_mic_tip">需要允许麦克风才能语音聊天，也可以点这里打字</string>
     <string name="error_generic">系统开了个小差，请稍后再试</string>
+
+    <!-- 无障碍服务说明：必须在系统「无障碍」设置中向用户明示用途与隐私边界 -->
+    <string name="accessibility_service_description">用于两件事：一是「帮您打开电话」——找到「电话」图标后点一下并拨打 10086；二是您同意后的「帮我点击」——按您说的文字点一下屏幕上的按钮。只读取当前界面显示的文字，不会读取、保存或上传您的聊天内容、照片和密码，也不会在您不知情时操作。您可以随时关闭本服务，关闭后就不再读取任何界面。</string>
+    <string name="permission_title">权限与隐私</string>
+    <string name="permission_subtitle">这些能力默认都是关闭的，您同意后才开启</string>
+    <string name="permission_overlay_title">桌面大字提醒（悬浮窗）</string>
+    <string name="permission_overlay_desc">吃药、摔倒、日程提醒时，即使 App 在后台也能在桌面上弹出大字提醒。</string>
+    <string name="permission_accessibility_title">帮您打开电话（屏幕读取）</string>
+    <string name="permission_accessibility_desc">只在桌面或拨号界面寻找「电话」图标，点一下并拨打 10086；不点其他东西，不打开别的应用。</string>
+    <string name="permission_notification_title">通知提醒</string>
+    <string name="permission_notification_desc">用于发送吃药提醒、家人关怀等通知。</string>
+    <string name="permission_call_title">拨打电话 / 联系人</string>
+    <string name="permission_call_desc">用于紧急呼叫、一键联系家人；拨号前一定会先征求您同意。</string>
+    <string name="permission_mic_title">麦克风</string>
+    <string name="permission_mic_desc">用于按住说话和识别您的声音。</string>
+    <string name="permission_screenshot_title">屏幕截图</string>
+    <string name="permission_screenshot_desc">当前版本的「帮您打开电话」只读取界面文字，不需要截图，也不会保存任何画面。</string>
+    <string name="permission_go_settings">去开启</string>
+    <string name="permission_granted">已开启</string>
+    <string name="permission_not_granted">未开启</string>
+    <string name="permission_fall_switch">摔倒守护（试用）</string>
+    <string name="permission_fall_desc">手机感到疑似摔倒时，弹出 10 秒倒计时，您可以点「我没事」取消；不取消才会通知家人。</string>
+    <string name="permission_vision_try">试用：帮我打开电话</string>
+    <string name="permission_vision_confirm">即将帮您拨打 10086，可以取消</string>
+    <string name="permission_vision_cancel">取消</string>
+    <string name="permission_vision_confirm_ok">继续</string>
+    <string name="permission_vision_unavailable">还没开启「屏幕读取」能力，暂时不能帮您点电话</string>
+    <string name="permission_back">返回</string>
 </resources>

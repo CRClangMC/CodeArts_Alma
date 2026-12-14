@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.alma.data.model.NotificationItem
 import com.alma.data.remote.ApiClient
+import com.alma.util.ErrorMapper
 import com.alma.util.TokenStore
 import kotlinx.coroutines.launch
 
@@ -21,7 +22,7 @@ class ReminderViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 onDone(api.notifications(true).data?.items ?: emptyList())
             } catch (e: Exception) {
-                onError(e.message ?: "加载失败")
+                onError(ErrorMapper.message(e))
             }
         }
     }

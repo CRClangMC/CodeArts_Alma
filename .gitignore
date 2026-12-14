@@ -33,5 +33,6 @@ android/.gradle/
 android/build/
 android/app/build/
 android/captures/
+# === APK 构建产物不入库（通过 GitHub Releases 发布）===
 *.apk
 *.keystore

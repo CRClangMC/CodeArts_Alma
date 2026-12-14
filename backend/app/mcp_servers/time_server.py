@@ -5,10 +5,11 @@ get_current_time / get_holiday 为薄封装，基于本地可信时间；异常�
 
 import json
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 
 logging_level = "INFO"
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
+BEIJING_TZ = timezone(timedelta(hours=8))
 HOLIDAYS = {
     "01-01": "元旦",
     "05-01": "劳动节",
@@ -35,7 +36,7 @@ TOOLS = [
 
 
 def _get_current_time(arguments: dict) -> dict:
-    now = datetime.now()
+    now = datetime.now(BEIJING_TZ)
     return {
         "iso_datetime": now.isoformat(),
         "weekday": WEEKDAYS[now.weekday()],

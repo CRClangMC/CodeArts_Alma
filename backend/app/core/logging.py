@@ -11,10 +11,24 @@ from typing import Any
 
 # 手机号：保留前 3 后 4 中间掩码
 _PHONE_RE = re.compile(r"(1[3-9]\d)\d{4}(\d{4})")
-# 键值形态的敏感字段（password=xxx / token:xxx / authorization xxx）
+# 键值形态的敏感字段（password=xxx / token:xxx / authorization xxx / api_key=xxx）
 _SENSITIVE_KV_RE = re.compile(
-    r"((?:password|passwd|pwd|token|secret|authorization)\s*[=:]\s*)(\S+)",
+    r"((?:password|passwd|pwd|token|secret|authorization|api_key)\s*[=:]\s*)(\S+)",
     re.IGNORECASE,
+)
+# 第三方 API Key 形态（如 DeepSeek sk-xxxxxxxx）
+_SK_RE = re.compile(r"sk-[A-Za-z0-9]{16,}")
+
+# 第二轮结构化日志分类常量（spec 4.4-2）
+LOG_CATEGORIES = (
+    "auth.token",
+    "deepseek.stream",
+    "voice.stt",
+    "voice.tts",
+    "fall.detect",
+    "overlay.show",
+    "shouchang.trigger",
+    "vision.tap",
 )
 
 
@@ -28,6 +42,7 @@ class SensitiveDataFilter(logging.Filter):
             return True
         masked = _PHONE_RE.sub(r"\1****\2", message)
         masked = _SENSITIVE_KV_RE.sub(r"\1***", masked)
+        masked = _SK_RE.sub("sk-***", masked)
         if masked != message:
             record.msg = masked
             record.args = ()

@@ -3,17 +3,17 @@ package com.alma.data.remote
 import okhttp3.Interceptor
 import okhttp3.Response
 
-/** 统一注入 Authorization: Bearer <token>，令牌来自加密存储。 */
+/** 全量注入登录令牌：除 /auth/login 外所有请求带 Authorization（修复 401 根因之一）。 */
 class AuthInterceptor(private val tokenProvider: () -> String?) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
+        val request = chain.request()
+        val path = request.url.encodedPath
         val token = tokenProvider()
-        val request = if (!token.isNullOrBlank()) {
-            chain.request().newBuilder()
-                .addHeader("Authorization", "Bearer $token")
-                .build()
+        val authed = if (!path.contains("/auth/login") && !token.isNullOrBlank()) {
+            request.newBuilder().addHeader("Authorization", "Bearer $token").build()
         } else {
-            chain.request()
+            request
         }
-        return chain.proceed(request)
+        return chain.proceed(authed)
     }
 }

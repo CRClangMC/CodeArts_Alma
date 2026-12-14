@@ -57,9 +57,25 @@ class Settings(BaseSettings):
     # ---------- 会话上下文 TTL（秒）----------
     SESSION_TTL_SECONDS: int = 1800
 
+    # ---------- 家长接口严格角色校验（默认关闭；开启后非 family 调 /family/bind、/family/elders 返回 403）----------
+    FAMILY_STRICT_ROLE: bool = False
+
     # ---------- 演示种子账号（可选，供首次联调登录；生产请务必修改口令或关闭）----------
     DEMO_USERNAME: str = "demo"
     DEMO_PASSWORD: str = "demo1234"
+
+    # ---------- DeepSeek 推理引擎（OpenAI 兼容；Key 仅后端 .env，严禁外泄）----------
+    DEEPSEEK_API_KEY: str = ""
+    DEEPSEEK_BASE_URL: str = "https://api.deepseek.com/v1"
+    DEEPSEEK_MODEL: str = "deepseek-chat"
+    DEEPSEEK_TIMEOUT_SECONDS: float = 8.0
+
+    # ---------- 摔倒 / 静音 / 心跳阈值（可配，零硬编码）----------
+    FALL_ACCEL_FREE_G: float = 0.3
+    FALL_ACCEL_IMPACT_G: float = 2.5
+    FALL_COUNTDOWN_SECONDS: int = 10
+    SILENCE_TRIGGER_SECONDS: int = 10
+    HEARTBEAT_ALERT_HOURS: int = 24
 
     @property
     def database_url(self) -> str:
@@ -72,9 +88,15 @@ class Settings(BaseSettings):
 
     @property
     def redis_url(self) -> str:
-        """构造 Redis 连接串（口令可选，不硬编码）。"""
-        auth = f":{self.REDIS_PASSWORD}@" if self.REDIS_PASSWORD else ""
+        """构造 Redis 连接串（口令做 URL 转义，避免含 # 等特殊字符时被误解析）。"""
+        password = quote_plus(self.REDIS_PASSWORD) if self.REDIS_PASSWORD else ""
+        auth = f":{password}@" if password else ""
         return f"redis://{auth}{self.REDIS_HOST}:{self.REDIS_PORT}/0"
+
+    @property
+    def deepseek_configured(self) -> bool:
+        """是否已配置 DeepSeek Key（未配置则服务层直接兜底，不发起外部调用）。"""
+        return bool(self.DEEPSEEK_API_KEY.strip())
 
 
 @lru_cache

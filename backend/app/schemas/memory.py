@@ -46,3 +46,15 @@ class SummaryListResponse(BaseModel):
     """摘要列表响应（按时间倒序）。"""
 
     items: List[SummaryItem] = Field(default_factory=list)
+
+class ArchiveRequest(BaseModel):
+    """会话归档请求：客户端把本轮对话拼成文本，服务端提炼摘要并清空 Redis 会话。"""
+
+    dialog: str = Field(min_length=1, max_length=20000)
+
+
+class ArchiveResponse(BaseModel):
+    """会话归档结果。"""
+
+    archived: bool = False
+    summary: Optional[str] = None

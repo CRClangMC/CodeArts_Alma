@@ -97,11 +97,32 @@ def decrypt_field(token: Optional[str], settings: Settings) -> Optional[str]:
 
 
 # ---------------- 鉴权依赖 ----------------
+def _audit_token_rejected() -> None:
+    """401 审计（best-effort、脱敏；写入失败仅告警，不影响主流程）。"""
+    try:
+        from app.services import rds
+
+        session = rds.get_session_factory()()
+        try:
+            rds.create_audit_log(
+                session, None, "token_rejected", "token invalid or expired"
+            )
+        finally:
+            session.close()
+    except (OSError, RuntimeError) as exc:
+        logger.warning("token_rejected 审计写入失败：%s", type(exc).__name__)
+
+
 def get_current_user_id(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(_bearer_scheme),
     settings: Settings = Depends(get_settings),
 ) -> uuid.UUID:
     """从 Authorization: Bearer <JWT> 解析并注入 user_id（P0 规则 8）。"""
     if credentials is None or not credentials.credentials:
+        _audit_token_rejected()
         raise TokenExpiredError()
-    return decode_access_token(credentials.credentials, settings)
+    try:
+        return decode_access_token(credentials.credentials, settings)
+    except TokenExpiredError:
+        _audit_token_rejected()
+        raise

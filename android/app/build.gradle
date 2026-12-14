@@ -14,6 +14,30 @@ android {
         versionCode 1
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // 后端地址由 -Palma.baseUrl 注入；未指定时回退模拟器宿主机地址（P0 规则 1：配置不入代码）
+        def almaBaseUrl = (project.findProperty("alma.baseUrl") ?: "http://10.0.2.2:8000/") as String
+        buildConfigField "String", "BASE_URL", "\"${almaBaseUrl}\""
+    }
+
+    flavorDimensions "client"
+    productFlavors {
+        elder {
+            dimension "client"
+            applicationId "com.alma"
+            // 离线语音运行时只保留真机 arm64 与模拟器 x86_64，控制 APK 体积
+            ndk {
+                abiFilters 'arm64-v8a', 'x86_64'
+            }
+            androidResources {
+                // 模型随包分发：禁止 aapt2 压缩 onnx/fst/txt，避免构建与首次拷贝时反复解压
+                noCompress += ['onnx', 'fst', 'txt']
+            }
+        }
+        family {
+            dimension "client"
+            applicationId "com.alma.family"
+        }
     }
 
     buildTypes {
@@ -32,6 +56,18 @@ android {
     }
     buildFeatures {
         viewBinding true
+        compose true
+        buildConfig true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.3'
+    }
+
+    packaging {
+        jniLibs {
+            // 压缩 .so 并在安装时解压，兼容模拟器与各厂商 ROM
+            useLegacyPackaging = true
+        }
     }
 }
 
@@ -47,7 +83,18 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'
     implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+    implementation platform('androidx.compose:compose-bom:2024.02.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    // 离线语音：sherpa-onnx API 层仅老人端引入（纯字节码）；native .so 由 src/elder/jniLibs 提供，运行时 System.loadLibrary 加载
+    elderImplementation 'com.github.k2-fsa.sherpa-onnx:sherpa-onnx-jvm:v2.0.4'
     testImplementation 'junit:junit:4.13.2'
 }

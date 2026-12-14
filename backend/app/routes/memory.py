@@ -8,6 +8,8 @@ from sqlalchemy.orm import Session
 from app.core.security import get_current_user_id
 from app.schemas.common import ApiResponse
 from app.schemas.memory import (
+    ArchiveRequest,
+    ArchiveResponse,
     ProfileResponse,
     ProfileUpdateRequest,
     SummaryItem,
@@ -59,3 +61,14 @@ def list_summaries(
     rows = memory_service.list_summaries(db, user_id, limit)
     items = [SummaryItem(summary=row.summary, created_at=row.created_at) for row in rows]
     return ApiResponse[SummaryListResponse](data=SummaryListResponse(items=items))
+
+@router.post("/archive", response_model=ApiResponse[ArchiveResponse])
+def archive_conversation(
+    payload: ArchiveRequest,
+    user_id: uuid.UUID = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+) -> ApiResponse[ArchiveResponse]:
+    summary = memory_service.archive_conversation(db, user_id, payload.dialog)
+    return ApiResponse[ArchiveResponse](
+        data=ArchiveResponse(archived=True, summary=summary)
+    )
